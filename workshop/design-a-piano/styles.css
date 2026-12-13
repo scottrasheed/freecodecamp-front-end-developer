@@ -1,0 +1,172 @@
+/* ==========================================
+   DESIGN A PIANO - freeCodeCamp Workshop
+   Steps 1-31
+   ========================================== */
+
+/* Step 7: Set the HTML box model.
+   Include padding and borders in the
+   total width and height of an element. */
+
+html {
+  box-sizing: border-box;
+}
+
+/* Step 8: Apply inherited box-sizing to all
+   elements and their pseudo-elements. */
+
+*, *::before, *::after {
+  box-sizing: inherit;
+}
+
+/* ==========================================
+   PIANO BODY
+   ========================================== */
+
+#piano {
+  /* Step 9: Set the piano's background color,
+     width, and height. */
+  background-color: #00471b;
+  width: 992px;
+  height: 290px;
+
+  /* Step 10: Center the piano horizontally
+     and add 80px of vertical margin. */
+  margin: 80px auto;
+
+  /* Step 13: Position the keys inside the piano.
+     Padding order: top, right, bottom, left. */
+  padding: 90px 20px 0 20px;
+
+  /* Step 21: Create a positioning reference
+     for the absolutely positioned logo. */
+  position: relative;
+
+  /* Step 22: Round the outer piano corners. */
+  border-radius: 10px;
+}
+
+/* ==========================================
+   PIANO KEYS CONTAINER
+   ========================================== */
+
+.keys {
+  /* Step 11: Create the dark background
+     behind the piano keys. */
+  background-color: #040404;
+  width: 949px;
+  height: 180px;
+
+  /* Step 12: Add spacing to the left side. */
+  padding-left: 2px;
+
+  /* Step 29: Hide keys that overflow the
+     container on smaller screens. */
+  overflow: hidden;
+}
+
+/* ==========================================
+   WHITE PIANO KEYS
+   ========================================== */
+
+.key {
+  /* Step 14: Style the white keys and create
+     a positioning reference for black keys. */
+  background-color: #ffffff;
+  position: relative;
+  width: 41px;
+  height: 175px;
+
+  /* Step 15: Add spacing between keys and
+     arrange them horizontally. */
+  margin: 2px;
+  float: left;
+
+  /* Step 23: Round only the bottom corners
+     of the white keys. */
+  border-radius: 0 0 3px 3px;
+}
+
+/* ==========================================
+   BLACK PIANO KEYS
+   ========================================== */
+
+.key.black--key::after {
+  /* Step 16: Create black keys using the
+     ::after pseudo-element.
+     Empty content allows it to render. */
+  background-color: #1d1e22;
+  content: "";
+
+  /* Step 17: Position the black keys relative
+     to their parent white keys and shift
+     them 18px to the left. */
+  position: absolute;
+  left: -18px;
+
+  /* Step 18: Set the dimensions of the
+     black piano keys. */
+  width: 32px;
+  height: 100px;
+
+  /* Step 24: Round the bottom corners
+     to match the white keys. */
+  border-radius: 0 0 3px 3px;
+}
+
+/* ==========================================
+   FREECODECAMP LOGO
+   ========================================== */
+
+.logo {
+  /* Step 20: Resize the logo and position
+     it 23px from the top of the piano. */
+  width: 200px;
+  position: absolute;
+  top: 23px;
+}
+
+/* ==========================================
+   RESPONSIVE DESIGN - SMALL SCREENS
+   ========================================== */
+
+/* Step 25: Apply these styles when the
+   viewport is 768px wide or smaller. */
+
+@media (max-width: 768px) {
+
+  /* Step 26: Reduce the piano width. */
+  #piano {
+    width: 358px;
+  }
+
+  /* Step 27: Reduce the keys container width. */
+  .keys {
+    width: 318px;
+  }
+
+  /* Step 28: Reduce the logo width. */
+  .logo {
+    width: 150px;
+  }
+}
+
+/* ==========================================
+   RESPONSIVE DESIGN - MEDIUM SCREENS
+   ========================================== */
+
+/* Step 30: Use the logical operator "and"
+   to target viewport widths between
+   769px and 1199px, inclusive. */
+
+@media (min-width: 769px) and (max-width: 1199px) {
+
+  /* Step 31: Adjust the piano and keys
+     container for medium-sized screens. */
+  #piano {
+    width: 675px;
+  }
+
+  .keys {
+    width: 633px;
+  }
+}
