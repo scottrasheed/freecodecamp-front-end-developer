@@ -1,0 +1,227 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Book Inventory</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+
+<body>
+  <main>
+    <header>
+      <small>PERSONAL LIBRARY</small>
+      <h1>Book Inventory</h1>
+
+      <!-- Decorative book illustration -->
+      <svg viewBox="0 0 240 160" aria-hidden="true"
+        stroke="#24493c" stroke-width="2"
+        stroke-linejoin="round">
+
+        <ellipse fill="#e7e4d5" stroke="none"
+          cx="119" cy="145" rx="109" ry="7"/>
+
+        <path fill="#275746"
+          d="M37 116H193V144H37Q15 130 37 116Z"/>
+        <path fill="#ffefd0"
+          d="M47 120H191Q186 130 191 140H47Q34 130 47 120Z"/>
+
+        <path fill="#dd784d"
+          d="M55 89H202Q222 102 202 116H55Z"/>
+        <path fill="#fff0d3"
+          d="M57 93H182Q195 103 182 112H57Q62 103 57 93Z"/>
+
+        <path fill="#bd5237"
+          d="M155 103H169V126L162 120L155 126Z"/>
+
+        <g transform="rotate(-9 173 88)">
+          <path fill="#edb451"
+            d="M47 59H177V87H47Q25 74 47 59Z"/>
+          <path fill="#fff1d6"
+            d="M60 63H175Q170 73 175 83H60Q48 73 60 63Z"/>
+        </g>
+
+        <path fill="none"
+          d="M111 68Q145 32 207 19"/>
+
+        <path fill="#538267"
+          d="M132 50Q104 43 112 15Q136 26 132 50Z
+          M154 38Q144 15 169 5Q170 27 154 38Z
+          M170 32Q191 49 211 35Q190 24 170 32Z
+          M188 24Q200 3 224 11Q211 29 188 24Z
+          M139 47Q161 42 173 58Q149 64 139 47Z"/>
+      </svg>
+    </header>
+
+    <!-- Reading status filters -->
+    <div class="filters" role="radiogroup"
+      aria-label="Filter by reading status">
+
+      <label>
+        <input type="radio" name="filter" checked>
+        All Books <b>8</b>
+      </label>
+
+      <label>
+        <input type="radio" name="filter" id="read">
+        Read <b>4</b>
+      </label>
+
+      <label>
+        <input type="radio" name="filter" id="progress">
+        In Progress <b>2</b>
+      </label>
+
+      <label>
+        <input type="radio" name="filter" id="later">
+        To Read <b>2</b>
+      </label>
+    </div>
+
+    <!-- Book inventory table -->
+    <section>
+      <table>
+        <thead>
+          <tr>
+            <th>Title</th>
+            <th>Author</th>
+            <th>Category</th>
+            <th>Status</th>
+            <th>Rate</th>
+          </tr>
+        </thead>
+
+        <tbody>
+          <tr class="read">
+            <td>Dune</td>
+            <td>Frank Herbert</td>
+            <td>Science Fiction</td>
+            <td>
+              <span class="status">Read</span>
+            </td>
+            <td>
+              <span class="rate three">
+                <span></span>
+                <span></span>
+                <span></span>
+              </span>
+            </td>
+          </tr>
+
+          <tr class="in-progress">
+            <td>The Secret History</td>
+            <td>Donna Tartt</td>
+            <td>Literary Fiction</td>
+            <td>
+              <span class="status">In Progress</span>
+            </td>
+            <td>
+              <span class="rate">
+                <span></span>
+                <span></span>
+                <span></span>
+              </span>
+            </td>
+          </tr>
+
+          <tr class="to-read">
+            <td>Norwegian Wood</td>
+            <td>Haruki Murakami</td>
+            <td>Fiction</td>
+            <td>
+              <span class="status">To Read</span>
+            </td>
+            <td>
+              <span class="rate">
+                <span></span>
+                <span></span>
+                <span></span>
+              </span>
+            </td>
+          </tr>
+
+          <tr class="read">
+            <td>The Hobbit</td>
+            <td>J.R.R. Tolkien</td>
+            <td>Fantasy</td>
+            <td>
+              <span class="status">Read</span>
+            </td>
+            <td>
+              <span class="rate two">
+                <span></span>
+                <span></span>
+                <span></span>
+              </span>
+            </td>
+          </tr>
+
+          <tr class="read">
+            <td>Piranesi</td>
+            <td>Susanna Clarke</td>
+            <td>Fantasy</td>
+            <td>
+              <span class="status">Read</span>
+            </td>
+            <td>
+              <span class="rate three">
+                <span></span>
+                <span></span>
+                <span></span>
+              </span>
+            </td>
+          </tr>
+
+          <tr class="to-read">
+            <td>The Bell Jar</td>
+            <td>Sylvia Plath</td>
+            <td>Classic</td>
+            <td>
+              <span class="status">To Read</span>
+            </td>
+            <td>
+              <span class="rate">
+                <span></span>
+                <span></span>
+                <span></span>
+              </span>
+            </td>
+          </tr>
+
+          <tr class="read">
+            <td>Frankenstein</td>
+            <td>Mary Shelley</td>
+            <td>Gothic Fiction</td>
+            <td>
+              <span class="status">Read</span>
+            </td>
+            <td>
+              <span class="rate one">
+                <span></span>
+                <span></span>
+                <span></span>
+              </span>
+            </td>
+          </tr>
+
+          <tr class="in-progress">
+            <td>Educated</td>
+            <td>Tara Westover</td>
+            <td>Memoir</td>
+            <td>
+              <span class="status">In Progress</span>
+            </td>
+            <td>
+              <span class="rate">
+                <span></span>
+                <span></span>
+                <span></span>
+              </span>
+            </td>
+          </tr>
+        </tbody>
+      </table>
+    </section>
+  </main>
+</body>
+</html>

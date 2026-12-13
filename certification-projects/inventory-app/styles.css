@@ -1,0 +1,315 @@
+/* General styling */
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  background-color: #faf8f1;
+  color: #203f35;
+  font-family: Arial, sans-serif;
+  font-size: 15px;
+}
+
+main {
+  width: min(1100px, 92%);
+  margin: 5vh auto;
+}
+
+/* Header */
+
+header {
+  position: relative;
+  padding: 20px 0 30px;
+}
+
+small {
+  font-size: 11px;
+  font-weight: bold;
+  letter-spacing: 2.5px;
+  color: #906033;
+}
+
+h1 {
+  font-family: Georgia, serif;
+  font-size: clamp(39px, 6vw, 70px);
+  font-weight: normal;
+  letter-spacing: -0.05em;
+  margin: 12px 0 0;
+}
+
+header svg {
+  position: absolute;
+  right: 3%;
+  bottom: 0;
+  width: 220px;
+}
+
+/* Filter buttons */
+
+.filters {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 20px;
+}
+
+label {
+  position: relative;
+  font-size: 14px;
+  font-weight: 600;
+  border: 1px solid #dcdcd1;
+  background-color: transparent;
+  color: #47574f;
+  padding: 10px 17px;
+  border-radius: 30px;
+  cursor: pointer;
+}
+
+label:hover {
+  background-color: #ecece2;
+}
+
+label:has(:checked) {
+  background-color: #204b3d;
+  color: white;
+  border-color: transparent;
+}
+
+label:has(:focus-visible) {
+  outline: 2px solid #204b3d;
+  outline-offset: 3px;
+}
+
+b {
+  font-weight: normal;
+  margin-left: 6px;
+  opacity: 0.8;
+}
+
+input {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  opacity: 0;
+  cursor: pointer;
+}
+
+/* Filter books using CSS */
+
+main:has(#read:checked) tbody tr:not(.read),
+main:has(#progress:checked) tbody tr:not(.in-progress),
+main:has(#later:checked) tbody tr:not(.to-read) {
+  display: none;
+}
+
+/* Table styling */
+
+section {
+  overflow-x: auto;
+  border-radius: 15px;
+  border: 1px solid #dcded4;
+  box-shadow: 0 6px 18px #37322308;
+}
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+  white-space: nowrap;
+  text-align: left;
+}
+
+th {
+  background-color: #eaece3;
+  text-transform: uppercase;
+  letter-spacing: 1.6px;
+  font-size: 11px;
+  padding: 17px 20px;
+}
+
+td {
+  border-top: 1px solid #e4e5db;
+  padding: 20px;
+  color: #44544e;
+}
+
+td:first-child {
+  font-family: Georgia, serif;
+  font-size: 19px;
+  font-weight: bold;
+  color: #203c33;
+}
+
+td:nth-last-child(-n+2),
+th:nth-last-child(-n+2) {
+  text-align: center;
+  width: 16%;
+}
+
+/* Row background gradients */
+
+tr[class="read"] {
+  background-image: linear-gradient(
+    100deg,
+    #fffefa,
+    #f6fbf5
+  );
+}
+
+tr[class="to-read"] {
+  background-image: linear-gradient(
+    100deg,
+    #fffefa,
+    #f7f6fc
+  );
+}
+
+tr[class="in-progress"] {
+  background-image: linear-gradient(
+    100deg,
+    #fffefa,
+    #fff9ed
+  );
+}
+
+/* All span elements */
+
+span {
+  display: inline-block;
+}
+
+/* Status badges */
+
+.status {
+  border-radius: 20px;
+  font-size: 13px;
+  font-weight: bold;
+  line-height: 18px;
+}
+
+.status::before {
+  content: "";
+  display: inline-block;
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background-color: currentColor;
+  margin: 0 7px 1px 0;
+}
+
+/* To Read status */
+
+tr[class="to-read"] span[class="status"] {
+  border: 1px solid #d7cdeb;
+  background-image: linear-gradient(
+    #f1edfb,
+    #ebe5fa
+  );
+  color: #66518d;
+}
+
+/* Read status */
+
+tr[class="read"] span[class="status"] {
+  border: 1px solid #bcdfcb;
+  background-image: linear-gradient(
+    #e3f5e9,
+    #daf1e3
+  );
+  color: #236849;
+}
+
+/* In Progress status */
+
+tr[class="in-progress"] span[class="status"] {
+  border: 1px solid #f0d19a;
+  background-image: linear-gradient(
+    #fff2d6,
+    #ffeac0
+  );
+  color: #905308;
+}
+
+/* Status and rating dimensions */
+
+span[class="status"],
+span[class^="rate"] {
+  height: 30px;
+  width: 116px;
+  padding: 5px 0;
+}
+
+/* Empty rating circles */
+
+span[class^="rate"] > span {
+  border: 1px solid #ccc9bb;
+  border-radius: 50%;
+  margin: 3px;
+  height: 14px;
+  width: 14px;
+  background-color: #fffefa;
+  vertical-align: middle;
+}
+
+/* One filled circle */
+
+span[class~="one"] span:first-child {
+  background-image: linear-gradient(
+    #ffcd62,
+    #eea72e
+  );
+  border-color: #d4992a;
+}
+
+/* Two filled circles */
+
+span[class~="two"] span:nth-child(-n+2) {
+  background-image: linear-gradient(
+    #ffcd62,
+    #eea72e
+  );
+  border-color: #d4992a;
+}
+
+/* Three filled circles */
+
+span[class~="three"] span {
+  background-image: linear-gradient(
+    #ffcd62,
+    #eea72e
+  );
+  border-color: #d4992a;
+}
+
+/* Responsive design */
+
+@media (max-width: 760px) {
+  header svg {
+    width: 115px;
+    bottom: 20px;
+  }
+
+  label {
+    padding: 8px 10px;
+    font-size: 12px;
+  }
+
+  td,
+  th {
+    padding: 12px;
+  }
+}
+
+@media (max-width: 490px) {
+  header svg {
+    display: none;
+  }
+
+  .filters {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+  }
+}
