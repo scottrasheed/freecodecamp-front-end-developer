@@ -1,0 +1,303 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>CSS Grid Layout | Grid Notes</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+
+<body id="top">
+
+  <!-- Navigation Sidebar -->
+
+  <nav id="navbar" aria-label="Chapters">
+
+    <header>CSS Grid Notes</header>
+
+    <small>On this page</small>
+
+    <a class="nav-link" href="#Grid_basics">
+      Grid basics
+    </a>
+
+    <a class="nav-link" href="#Column_sizes">
+      Column sizes
+    </a>
+
+    <a class="nav-link" href="#Row_and_column_gaps">
+      Row and column gaps
+    </a>
+
+    <a class="nav-link" href="#Item_placement">
+      Item placement
+    </a>
+
+    <a class="nav-link" href="#Responsive_grids">
+      Responsive grids
+    </a>
+
+    <a class="nav-link" href="#Quick_reference">
+      Quick reference
+    </a>
+
+  </nav>
+
+  <!-- Main Documentation -->
+
+  <main id="main-doc">
+
+    <!-- Introduction -->
+
+    <div class="intro">
+
+      <small>Visual guide</small>
+
+      <h1>CSS Grid Layout</h1>
+
+      <p>
+        Follow four tiles through five layouts.
+        Each example changes one part of the grid.
+      </p>
+
+      <!-- Decorative CSS Grid Illustration -->
+
+      <div class="art" aria-hidden="true">
+        <span></span>
+        <span></span>
+        <span></span>
+        <span></span>
+      </div>
+
+    </div>
+
+    <!-- Section 1: Grid Basics -->
+
+    <section class="main-section" id="Grid_basics">
+
+      <header>
+        <h2>Grid basics</h2>
+      </header>
+
+      <p>
+        CSS Grid arranges content in rows and columns.
+        Set <code>display: grid</code> on the parent
+        to turn its direct children into grid items.
+      </p>
+
+      <pre><code>.grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+}</code></pre>
+
+      <!-- Live Grid Example -->
+
+      <div class="grid">
+        <span>1</span>
+        <span>2</span>
+        <span>3</span>
+        <span>4</span>
+      </div>
+
+      <p>
+        Two tiles fit per row. The browser creates
+        another row for tiles 3 and 4. Use this grid
+        as the starting point for each example below.
+      </p>
+
+    </section>
+
+    <!-- Section 2: Column Sizes -->
+
+    <section class="main-section" id="Column_sizes">
+
+      <header>
+        <h2>Column sizes</h2>
+      </header>
+
+      <p>
+        The <code>fr</code> unit represents a share
+        of the available space. Add the
+        <code>wide</code> class to the grid to give
+        the first column twice the space of the second.
+      </p>
+
+      <pre><code>.wide {
+  grid-template-columns: 2fr 1fr;
+}</code></pre>
+
+      <!-- Unequal Column Example -->
+
+      <div class="grid wide">
+        <span>1</span>
+        <span>2</span>
+        <span>3</span>
+        <span>4</span>
+      </div>
+
+      <p>
+        For example, a 308px grid with an 8px gap
+        has 300px left. The columns get 200px
+        and 100px.
+      </p>
+
+    </section>
+
+    <!-- Section 3: Row and Column Gaps -->
+
+    <section class="main-section" id="Row_and_column_gaps">
+
+      <header>
+        <h2>Row and column gaps</h2>
+      </header>
+
+      <p>
+        Use <code>gap</code> to add space between
+        tiles. One value sets both gaps. With two
+        values, the row gap comes first.
+      </p>
+
+      <pre><code>.spaced {
+  gap: 8px 32px;
+}</code></pre>
+
+      <!-- Grid Spacing Example -->
+
+      <div class="grid spaced">
+        <span>1</span>
+        <span>2</span>
+        <span>3</span>
+        <span>4</span>
+      </div>
+
+      <p>
+        The columns are now 32px apart.
+        The space between rows stays at 8px.
+      </p>
+
+    </section>
+
+    <!-- Section 4: Item Placement -->
+
+    <section class="main-section" id="Item_placement">
+
+      <header>
+        <h2>Item placement</h2>
+      </header>
+
+      <p>
+        Add the <code>banner</code> class to the
+        first tile. The <code>grid-column</code>
+        property tells the tile where to start
+        and end.
+      </p>
+
+      <pre><code>.banner {
+  grid-column: 1 / -1;
+}</code></pre>
+
+      <!-- Grid Placement Example -->
+
+      <div class="grid">
+        <span class="banner">1</span>
+        <span>2</span>
+        <span>3</span>
+        <span>4</span>
+      </div>
+
+      <p>
+        Line <code>1</code> starts the first column.
+        Line <code>-1</code> ends the last explicit
+        column. Tile 1 spans both columns, pushing
+        tile 4 onto a third row.
+      </p>
+
+    </section>
+
+    <!-- Section 5: Responsive Grids -->
+
+    <section class="main-section" id="Responsive_grids">
+
+      <header>
+        <h2>Responsive grids</h2>
+      </header>
+
+      <p>
+        Use <code>repeat()</code> with
+        <code>auto-fit</code> to fit as many
+        columns as the container allows.
+      </p>
+
+      <pre><code>.adaptive {
+  grid-template-columns:
+    repeat(auto-fit, minmax(150px, 1fr));
+}</code></pre>
+
+      <!-- Responsive Grid Example -->
+
+      <div class="grid adaptive">
+        <span>1</span>
+        <span>2</span>
+        <span>3</span>
+        <span>4</span>
+      </div>
+
+      <p>
+        Resize the window. Each column needs at
+        least 150px. Once two columns and an
+        8px gap can no longer fit, the tiles stack.
+      </p>
+
+    </section>
+
+    <!-- Section 6: Quick Reference -->
+
+    <section class="main-section" id="Quick_reference">
+
+      <header>
+        <h2>Quick reference</h2>
+      </header>
+
+      <ul>
+        <li>
+          <code>display: grid</code>
+          creates a grid container.
+        </li>
+
+        <li>
+          <code>grid-template-columns</code>
+          sets column sizes.
+        </li>
+
+        <li>
+          <code>grid-template-rows</code>
+          sets row sizes.
+        </li>
+
+        <li>
+          <code>gap</code>
+          sets the space between tracks.
+        </li>
+
+        <li>
+          <code>grid-column</code>
+          places an item across columns.
+        </li>
+
+        <li>
+          <code>grid-row</code>
+          places an item across rows.
+        </li>
+      </ul>
+
+      <a href="#top">Back to top ↑</a>
+
+    </section>
+
+  </main>
+
+</body>
+
+</html>

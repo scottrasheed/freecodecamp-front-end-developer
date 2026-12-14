@@ -1,0 +1,364 @@
+/* ==========================================
+   CSS GRID NOTES
+   Technical Documentation Page
+   ========================================== */
+
+/* General Styling */
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  color: #41455d;
+  font: 17px/1.7 system-ui, sans-serif;
+}
+
+h1,
+h2,
+nav header {
+  color: #191a36;
+  letter-spacing: -0.04em;
+  line-height: 1.15;
+}
+
+small {
+  display: block;
+  text-transform: uppercase;
+  letter-spacing: 0.15em;
+  font-size: 12px;
+  font-weight: 700;
+  color: #6551c9;
+}
+
+/* ==========================================
+   NAVIGATION SIDEBAR
+   ========================================== */
+
+#navbar {
+  position: fixed;
+  top: 0;
+  bottom: 0;
+  left: 0;
+  width: 270px;
+  padding: 46px 18px;
+  overflow-y: auto;
+  background-color: #f6f6fc;
+  border-right: 1px solid #e4e4f0;
+  counter-reset: chapter;
+}
+
+/* Navigation Heading */
+
+nav header {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  margin: 0 12px 54px;
+  font-size: 23px;
+  font-weight: 800;
+}
+
+/* Custom CSS Grid Logo */
+
+nav header::before {
+  content: "";
+  width: 13px;
+  height: 13px;
+  margin: 0 16px 16px 0;
+  border-radius: 3px;
+  background-color: #6145db;
+
+  box-shadow:
+    16px 0 #a392fa,
+    0 16px #a392fa,
+    16px 16px #6145db;
+}
+
+nav small {
+  margin: 0 12px 14px;
+}
+
+/* Navigation Links */
+
+a {
+  color: #533abc;
+}
+
+.nav-link {
+  display: block;
+  padding: 12px;
+  border-radius: 8px;
+  color: #484962;
+  font-size: 15px;
+  font-weight: 600;
+  text-decoration: none;
+}
+
+/* Automatically Number Navigation Links */
+
+.nav-link::before {
+  counter-increment: chapter;
+  content: counter(chapter, decimal-leading-zero);
+  margin-right: 14px;
+  color: #706396;
+  font: 13px monospace;
+}
+
+/* Navigation Hover and Keyboard Effects */
+
+.nav-link:hover,
+.nav-link:focus-visible {
+  background-color: #e8e4ff;
+  color: #4932bc;
+}
+
+/* ==========================================
+   MAIN DOCUMENTATION
+   ========================================== */
+
+#main-doc {
+  margin-left: 270px;
+  padding: 54px 6vw;
+}
+
+.intro,
+.main-section {
+  max-width: 780px;
+  margin: auto;
+  padding-bottom: 28px;
+}
+
+/* Introduction */
+
+.intro {
+  position: relative;
+  padding-right: min(28%, 220px);
+}
+
+h1 {
+  font-size: clamp(36px, 5vw, 62px);
+  margin: 10px 0;
+}
+
+/* Documentation Sections */
+
+.main-section {
+  padding-top: 32px;
+  border-top: 1px solid #e3e4ed;
+}
+
+h2 {
+  font-size: 29px;
+  margin: 0;
+}
+
+/* Highlight Selected Section Heading */
+
+:target h2 {
+  color: #5c40cc;
+}
+
+/* ==========================================
+   DECORATIVE GRID ILLUSTRATION
+   ========================================== */
+
+.art {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 6px;
+  position: absolute;
+  right: 0;
+  top: 12px;
+  width: 24%;
+  height: 120px;
+  border-radius: 14px;
+  overflow: hidden;
+}
+
+.art span:first-child {
+  grid-column: span 2;
+  background-color: #6650de;
+}
+
+.art span:nth-child(2) {
+  background-color: #c9bfff;
+}
+
+.art span:nth-child(3) {
+  background-color: #ffc178;
+}
+
+.art span:last-child {
+  grid-column: span 2;
+  background-color: #9984fc;
+}
+
+/* ==========================================
+   CODE BLOCKS
+   ========================================== */
+
+/* Inline Code */
+
+code {
+  font: 0.9em/1.65 monospace;
+  background-color: #f2efff;
+  color: #5434bc;
+  padding: 2px 5px;
+  border-radius: 4px;
+  overflow-wrap: anywhere;
+}
+
+/* Multiline Code Examples */
+
+pre {
+  background-color: #1c1d38;
+  padding: 20px;
+  margin: 20px 0 0;
+  border-radius: 12px 12px 0 0;
+  overflow-x: auto;
+  line-height: 1.4;
+}
+
+pre code {
+  white-space: pre-wrap;
+  background: none;
+  color: #e1dbff;
+  padding: 0;
+}
+
+/* ==========================================
+   QUICK REFERENCE LIST
+   ========================================== */
+
+li {
+  margin-bottom: 10px;
+}
+
+li::marker {
+  color: #7052df;
+}
+
+/* ==========================================
+   LIVE CSS GRID EXAMPLES
+   ========================================== */
+
+/* Basic Grid Container */
+
+.grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+  padding: 22px;
+
+  background:
+    radial-gradient(
+      #d3ccf6 1px,
+      transparent 1px
+    ) 0 0 / 12px 12px #f4f2ff;
+
+  border-radius: 0 0 12px 12px;
+}
+
+/* Individual Grid Items */
+
+.grid span {
+  text-align: center;
+  padding: 10px;
+  background-color: #ded7ff;
+  color: #382584;
+  border: 1px solid #b9a9fb;
+  border-radius: 6px;
+  font-weight: 700;
+}
+
+/* Highlight the First Grid Item */
+
+.grid span:first-child {
+  color: white;
+  background-color: #6549d9;
+  border-color: #6549d9;
+}
+
+/* Unequal Column Sizes */
+
+.wide {
+  grid-template-columns: 2fr 1fr;
+}
+
+/* Different Row and Column Gaps */
+
+.spaced {
+  gap: 8px 32px;
+}
+
+/* Make One Item Span All Columns */
+
+.banner {
+  grid-column: 1 / -1;
+}
+
+/* Automatically Adjust Column Count */
+
+.adaptive {
+  grid-template-columns:
+    repeat(auto-fit, minmax(150px, 1fr));
+}
+
+/* ==========================================
+   RESPONSIVE DESIGN
+   ========================================== */
+
+@media (max-width: 800px) {
+
+  /* Move Navigation Above the Content */
+
+  #navbar {
+    position: static;
+    width: 100%;
+    padding: 22px 5%;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+  }
+
+  /* Navigation Heading */
+
+  nav header {
+    grid-column: 1 / -1;
+    margin: 0 0 16px;
+  }
+
+  /* Hide Extra Navigation Details */
+
+  nav small,
+  .nav-link::before {
+    display: none;
+  }
+
+  /* Adjust Navigation Links */
+
+  .nav-link {
+    padding: 6px;
+    font-size: 14px;
+  }
+
+  /* Remove Desktop Sidebar Spacing */
+
+  #main-doc {
+    margin: 0;
+    padding: 32px 5%;
+  }
+
+  /* Adjust Introduction */
+
+  .intro {
+    padding-right: 0;
+  }
+
+  /* Hide Decorative Illustration */
+
+  .art {
+    display: none;
+  }
+}
